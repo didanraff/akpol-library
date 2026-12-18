@@ -29,7 +29,7 @@ export function BookCover({ src, title, author, className = '' }: BookCoverProps
           {author && <p className="mt-1.5 text-xs text-slate-300 truncate">{author}</p>}
         </div>
         <div className="border-t border-white/15 pt-2 text-[11px] text-slate-400">
-          Edisi Koleksi Digital
+          Koleksi Majalah &amp; Pustaka
         </div>
       </div>
     );
@@ -38,7 +38,7 @@ export function BookCover({ src, title, author, className = '' }: BookCoverProps
   return (
     <img
       src={safeSrc}
-      alt={`Sampul buku ${title}`}
+      alt={`Sampul edisi ${title}`}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`object-cover bg-slate-100 ${className}`}

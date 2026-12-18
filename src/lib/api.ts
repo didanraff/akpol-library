@@ -70,7 +70,7 @@ export function getDueCountdownLabel(dueAt: string, returnedAt: string | null): 
 
 export function getSafeCoverUrl(url: string): string {
   if (!url) return '';
-  if (url.startsWith('/src/assets/')) return url;
+  if (url.startsWith('/src/assets/') || url.startsWith('/assets/')) return url;
   try {
     const parsed = new URL(url);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
@@ -102,5 +102,9 @@ export const GENERATED_COVER_PRESETS = [
   {
     label: 'Psikologi & Kognitif',
     url: '/src/assets/images/book_cover_psychology_1795659564912.jpg',
+  },
+  {
+    label: 'Otomotif & Majalah Jeep 4x4',
+    url: '/assets/aistudio/image_24508061.png',
   },
 ];

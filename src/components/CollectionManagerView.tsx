@@ -18,6 +18,7 @@ interface CollectionManagerViewProps {
 
 const CATEGORIES = [
   'Ilmu Komputer',
+  'Otomotif & Jeep',
   'Arsitektur & Desain',
   'Sastra & Sejarah',
   'Ekonomi & Data',

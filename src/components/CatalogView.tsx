@@ -214,7 +214,7 @@ export function CatalogView({
                 key={book.id}
                 className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+                <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-slate-100 bg-slate-100">
                   <BookCover
                     src={book.coverUrl}
                     title={book.title}

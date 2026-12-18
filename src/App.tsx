@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Newspaper,
   Radio,
   Repeat,
   X,
@@ -17,6 +18,7 @@ import { CatalogView } from './components/CatalogView.tsx';
 import { CirculationView } from './components/CirculationView.tsx';
 import { CollectionManagerView } from './components/CollectionManagerView.tsx';
 import { DashboardView } from './components/DashboardView.tsx';
+import { JeepMagazineSection } from './components/JeepMagazineSection.tsx';
 import { LibraryArtwork } from './components/LibraryArtwork.tsx';
 import { NotificationsView } from './components/NotificationsView.tsx';
 import { ReportsView } from './components/ReportsView.tsx';
@@ -32,10 +34,18 @@ import type {
   UserProfile,
 } from './types.ts';
 
-type NavTab = 'dashboard' | 'catalog' | 'circulation' | 'notifications' | 'collection' | 'reports';
+type NavTab =
+  | 'dashboard'
+  | 'magazines'
+  | 'catalog'
+  | 'circulation'
+  | 'notifications'
+  | 'collection'
+  | 'reports';
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean }[] = [
   { id: 'dashboard', label: 'Dashboard Real-Time', icon: LayoutDashboard },
+  { id: 'magazines', label: 'Majalah Jeep & Otomotif', icon: Newspaper },
   { id: 'catalog', label: 'Katalog & Pinjam Online', icon: BookOpen },
   { id: 'circulation', label: 'Sirkulasi Peminjaman', icon: Repeat },
   { id: 'notifications', label: 'Notifikasi Email', icon: Bell },
@@ -560,7 +570,21 @@ export default function App() {
                   }}
                   onSimulateDue={handleSimulateDue}
                   onNavigate={(tab) => setActiveTab(tab)}
+                  onSearchCatalog={(kw) => {
+                    setSearchQuery(kw);
+                    setActiveTab('catalog');
+                  }}
                   onOpenAuth={(mode) => openAuth(mode || 'member_login')}
+                />
+              )}
+
+              {activeTab === 'magazines' && (
+                <JeepMagazineSection
+                  showHeader={true}
+                  onSearchInCatalog={(kw) => {
+                    setSearchQuery(kw);
+                    setActiveTab('catalog');
+                  }}
                 />
               )}
 

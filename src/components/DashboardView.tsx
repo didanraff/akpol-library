@@ -4,8 +4,8 @@ import {
   BookCheck,
   BookOpen,
   Clock,
-  FileBarChart2,
   Mail,
+  Newspaper,
   RefreshCw,
   Send,
   ShieldCheck,
@@ -27,6 +27,7 @@ import type {
   UserProfile,
 } from '../types.ts';
 import { CirculationCharts } from './CirculationCharts.tsx';
+import { JeepMagazineSection } from './JeepMagazineSection.tsx';
 import { LibraryArtwork } from './LibraryArtwork.tsx';
 
 interface DashboardViewProps {
@@ -39,7 +40,8 @@ interface DashboardViewProps {
   onReturnLoan: (loanId: string) => Promise<void>;
   onDispatchReminder: (loanId?: string) => Promise<void>;
   onSimulateDue: (loanId: string, mode: 'approaching' | 'overdue') => Promise<void>;
-  onNavigate: (tab: 'catalog' | 'circulation' | 'notifications' | 'reports') => void;
+  onNavigate: (tab: 'magazines' | 'catalog' | 'circulation' | 'notifications' | 'reports') => void;
+  onSearchCatalog: (keyword: string) => void;
   onOpenAuth: (mode?: 'member_login' | 'member_register' | 'admin') => void;
 }
 
@@ -66,6 +68,7 @@ export function DashboardView({
   onDispatchReminder,
   onSimulateDue,
   onNavigate,
+  onSearchCatalog,
   onOpenAuth,
 }: DashboardViewProps) {
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -122,6 +125,25 @@ export function DashboardView({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <button
               type="button"
+              onClick={() => onNavigate('magazines')}
+              className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-red-300 hover:bg-red-50/60"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-white">
+                  <Newspaper className="h-4 w-4" />
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-red-700" />
+              </div>
+              <p className="mt-2.5 text-xs font-semibold text-slate-900 whitespace-nowrap">
+                Majalah Jeep
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                Edisi 4x4 &amp; otomotif
+              </p>
+            </button>
+
+            <button
+              type="button"
               onClick={() => onNavigate('catalog')}
               className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-slate-300 hover:bg-slate-100/80"
             >
@@ -174,29 +196,6 @@ export function DashboardView({
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
                 {overview.stats.emailsSentToday} terkirim hari ini
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => (isAdmin ? onNavigate('reports') : onOpenAuth('admin'))}
-              className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-slate-300 hover:bg-slate-100/80"
-            >
-              <div className="flex items-center justify-between">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-white">
-                  {isAdmin ? (
-                    <FileBarChart2 className="h-4 w-4" />
-                  ) : (
-                    <ShieldCheck className="h-4 w-4" />
-                  )}
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-800" />
-              </div>
-              <p className="mt-2.5 text-xs font-semibold text-slate-900 whitespace-nowrap">
-                {isAdmin ? 'Laporan Auto' : 'Portal Admin'}
-              </p>
-              <p className="mt-0.5 text-[11px] text-slate-500">
-                {isAdmin ? 'Ekspor CSV & PDF' : 'Kelola koleksi'}
               </p>
             </button>
           </div>
@@ -274,6 +273,9 @@ export function DashboardView({
           {actionMsg}
         </div>
       )}
+
+      {/* Majalah Jeep & Otomotif 2-Column Editorial Board */}
+      <JeepMagazineSection showHeader={true} onSearchInCatalog={onSearchCatalog} />
 
       {/* 4-Column KPI Strip */}
       {isAdmin || !user ? (

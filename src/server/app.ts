@@ -118,7 +118,7 @@ function isValidEmail(email: string): boolean {
 
 function isValidCoverUrl(url: string): boolean {
   if (!url) return false;
-  if (url.startsWith('/src/assets/')) return true;
+  if (url.startsWith('/src/assets/') || url.startsWith('/assets/')) return true;
   try {
     const parsed = new URL(url);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
@@ -319,6 +319,42 @@ function createSeedDatabase(): LibraryDatabase {
         'Dokumentasi digitalisasi naskah lontar dan kertas daluang abad ke-18 beserta transliterasi dan catatan filologi untuk peneliti sejarah budaya.',
       borrowCount: 15,
       addedAt: daysFromNowIso(-18),
+    },
+    {
+      id: 'bk-jeep-09',
+      title: 'Majalah Otomotif Jeep & Jimny 4x4 Edisi #48',
+      author: 'Redaksi Dans Otomotif',
+      isbn: '977-2685-441-04-8',
+      category: 'Otomotif & Jeep',
+      publisher: 'Dans Press Otomotif',
+      year: 2026,
+      pages: 96,
+      shelfCode: 'M-048',
+      totalCopies: 6,
+      availableCopies: 5,
+      coverUrl: '/assets/aistudio/image_24508061.png',
+      synopsis:
+        'Liputan uji jalan Suzuki Jimny, Jeep Wrangler Rubicon, serta panduan perawatan gardan dan suspensi 4x4 untuk jalur ekspedisi Nusantara.',
+      borrowCount: 38,
+      addedAt: daysFromNowIso(-4),
+    },
+    {
+      id: 'bk-jeep-10',
+      title: 'Ensiklopedia Restorasi Jeep Klasik & 4x4 Overland',
+      author: 'Raka Mahendra & Bima Wijaya',
+      isbn: '978-602-481-312-5',
+      category: 'Otomotif & Jeep',
+      publisher: 'Dans Press Otomotif',
+      year: 2025,
+      pages: 312,
+      shelfCode: 'M-052',
+      totalCopies: 4,
+      availableCopies: 4,
+      coverUrl: '/src/assets/images/book_cover_architecture_1795659563934.jpg',
+      synopsis:
+        'Referensi teknis lengkap perbaikan sasis ladder frame, diferensial pengunci, sistem bahan bakar, serta konfigurasi camp untuk pecinta jip klasik dan overland.',
+      borrowCount: 27,
+      addedAt: daysFromNowIso(-10),
     },
   ];
 
