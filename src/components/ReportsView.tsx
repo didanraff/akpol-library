@@ -46,7 +46,7 @@ export function ReportsView({
           Sistem Pelaporan Otomatis Khusus Admin
         </h2>
         <p className="mt-1 text-sm text-slate-500 max-w-md mx-auto">
-          Masuk sebagai Admin Akpol Library untuk mengonfigurasi jadwal laporan sirkulasi otomatis, mengekspor CSV, dan mencetak laporan resmi.
+          Masuk sebagai Admin Dans Library untuk mengonfigurasi jadwal laporan sirkulasi otomatis, mengekspor CSV, dan mencetak laporan resmi.
         </p>
         <button
           type="button"
@@ -107,7 +107,7 @@ export function ReportsView({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `laporan-akpol-library-${report.id}.csv`;
+    link.download = `laporan-dans-library-${report.id}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -206,7 +206,7 @@ export function ReportsView({
               <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <p className="text-xs font-medium text-[#0F2942]">
-                    Akpol Library · Dokumen Laporan Resmi
+                    Dans Library · Dokumen Laporan Resmi
                   </p>
                   <h2 className="mt-1 font-display text-xl font-bold text-slate-900">
                     {activeReport.title}
@@ -215,7 +215,7 @@ export function ReportsView({
                     Dibuat: {formatDateTimeId(activeReport.generatedAt)} · Sumber:{' '}
                     {activeReport.generatedBy === 'scheduler_otomatis'
                       ? 'Scheduler Otomatis'
-                      : 'Admin Akpol Library'}
+                      : 'Admin Dans Library'}
                   </p>
                 </div>
 

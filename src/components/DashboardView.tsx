@@ -2,10 +2,13 @@ import {
   AlertTriangle,
   ArrowUpRight,
   BookCheck,
+  BookOpen,
   Clock,
+  FileBarChart2,
   Mail,
   RefreshCw,
   Send,
+  ShieldCheck,
   UserCheck,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -24,6 +27,7 @@ import type {
   UserProfile,
 } from '../types.ts';
 import { CirculationCharts } from './CirculationCharts.tsx';
+import { LibraryArtwork } from './LibraryArtwork.tsx';
 
 interface DashboardViewProps {
   user: UserProfile | null;
@@ -89,87 +93,184 @@ export function DashboardView({
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-medium text-[#0F2942]">
-            {isAdmin
-              ? 'Dashboard Operasional Admin'
-              : user
-                ? `Dashboard Anggota · ${user.memberCode}`
-                : 'Ringkasan Sirkulasi Akpol Library'}
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900">
-            {user ? `Selamat datang, ${user.name}` : 'Pemantauan Sirkulasi Real-Time'}
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            {isAdmin
-              ? 'Pantau peminjaman aktif, antrean jatuh tempo, log notifikasi email real-time, dan statistik koleksi.'
-              : user
-                ? 'Kelola buku yang sedang Anda pinjam, perpanjang tenggat waktu, dan pantau pengingat email jatuh tempo.'
-                : 'Masuk sebagai Member untuk meminjam buku & memantau jatuh tempo, atau masuk sebagai Admin untuk mengelola perpustakaan.'}
-          </p>
-        </div>
+      {/* Aesthetic Library Portal Hero */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-8 rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-xs p-6 flex flex-col justify-between gap-5">
+          <div>
+            <p className="text-xs font-medium text-[#0F2942]">
+              {isAdmin
+                ? 'Portal Admin · Dans Library'
+                : user
+                  ? `Portal Anggota · ${user.memberCode}`
+                  : 'Menu Portal · Dans Library'}
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 text-balance">
+              {user
+                ? `Selamat datang, ${user.name}`
+                : 'Selamat Datang di Dans Library'}
+            </h1>
+            <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+              {isAdmin
+                ? 'Pantau peminjaman aktif, antrean jatuh tempo, log notifikasi email real-time, dan statistik koleksi.'
+                : user
+                  ? 'Kelola peminjaman buku online, perpanjang tenggat waktu, dan pantau pengingat jatuh tempo via email.'
+                  : 'Akses peminjaman buku online, manajemen koleksi, dan pemantauan pengingat jatuh tempo real-time dalam satu ruang baca digital.'}
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {!user ? (
-            <>
-              <button
-                type="button"
-                onClick={() => onOpenAuth('member_register')}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-              >
-                Daftar Member
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenAuth('admin')}
-                className="rounded-lg bg-[#0F2942] px-4 py-2 text-xs font-medium text-white hover:bg-[#163A5C] whitespace-nowrap"
-              >
-                Masuk Portal Admin
-              </button>
-            </>
-          ) : isAdmin ? (
-            <>
-              <button
-                type="button"
-                disabled={busyId === 'scan-all'}
-                onClick={() =>
-                  runAction(
-                    'scan-all',
-                    () => onDispatchReminder(),
-                    'Pemindaian & pengiriman email pengingat selesai.'
-                  )
-                }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2942] px-4 py-2 text-xs font-medium text-white hover:bg-[#163A5C] disabled:opacity-60 whitespace-nowrap"
-              >
-                <Send className="h-3.5 w-3.5" />
-                <span>{busyId === 'scan-all' ? 'Memindai...' : 'Kirim Pengingat Jatuh Tempo'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('reports')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-              >
-                <span>Buka Laporan</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </>
-          ) : (
+          {/* 4 Minimalist Quick Portal Tiles */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <button
               type="button"
               onClick={() => onNavigate('catalog')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2942] px-4 py-2 text-xs font-medium text-white hover:bg-[#163A5C] whitespace-nowrap"
+              className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-slate-300 hover:bg-slate-100/80"
             >
-              <span>Pinjam Buku Baru</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <div className="flex items-center justify-between">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F2942] text-amber-300">
+                  <BookOpen className="h-4 w-4" />
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F2942]" />
+              </div>
+              <p className="mt-2.5 text-xs font-semibold text-slate-900 whitespace-nowrap">
+                Katalog Koleksi
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {overview.stats.totalTitles} judul tersedia
+              </p>
             </button>
-          )}
+
+            <button
+              type="button"
+              onClick={() => onNavigate('circulation')}
+              className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-amber-300 hover:bg-amber-50/60"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-600 text-white">
+                  <Clock className="h-4 w-4" />
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-700" />
+              </div>
+              <p className="mt-2.5 text-xs font-semibold text-slate-900 whitespace-nowrap">
+                Sirkulasi Aktif
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {overview.stats.activeLoans} sedang dipinjam
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('notifications')}
+              className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-emerald-300 hover:bg-emerald-50/60"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 text-white">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-700" />
+              </div>
+              <p className="mt-2.5 text-xs font-semibold text-slate-900 whitespace-nowrap">
+                Pengingat Email
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {overview.stats.emailsSentToday} terkirim hari ini
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => (isAdmin ? onNavigate('reports') : onOpenAuth('admin'))}
+              className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-slate-300 hover:bg-slate-100/80"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-white">
+                  {isAdmin ? (
+                    <FileBarChart2 className="h-4 w-4" />
+                  ) : (
+                    <ShieldCheck className="h-4 w-4" />
+                  )}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-800" />
+              </div>
+              <p className="mt-2.5 text-xs font-semibold text-slate-900 whitespace-nowrap">
+                {isAdmin ? 'Laporan Auto' : 'Portal Admin'}
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                {isAdmin ? 'Ekspor CSV & PDF' : 'Kelola koleksi'}
+              </p>
+            </button>
+          </div>
+        </div>
+
+        {/* Right Aesthetic Library Poster Card */}
+        <div className="relative lg:col-span-4 min-h-56 overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900">
+          <LibraryArtwork
+            variant="hall"
+            alt="Interior Ruang Baca Dans Library"
+            className="h-full w-full"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-5 text-white flex flex-col gap-3">
+            <div>
+              <p className="text-[11px] font-medium text-amber-300">
+                Dans Library · Ruang Baca Modern
+              </p>
+              <p className="mt-0.5 font-display text-lg font-bold leading-snug">
+                Koleksi Terkurasi &amp; Real-Time
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {!user ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth('member_login')}
+                    className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-300 whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    Masuk Member
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth('member_register')}
+                    className="rounded-xl bg-white/95 px-3.5 py-2 text-xs font-medium text-slate-900 hover:bg-white whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    Daftar Baru
+                  </button>
+                </>
+              ) : isAdmin ? (
+                <button
+                  type="button"
+                  disabled={busyId === 'scan-all'}
+                  onClick={() =>
+                    runAction(
+                      'scan-all',
+                      () => onDispatchReminder(),
+                      'Pemindaian & pengiriman email pengingat selesai.'
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-300 disabled:opacity-60 whitespace-nowrap shrink-0"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  <span>{busyId === 'scan-all' ? 'Memindai...' : 'Kirim Pengingat'}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('catalog')}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-300 whitespace-nowrap shrink-0"
+                >
+                  <span>Pinjam Buku Baru</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
       {actionMsg && (
-        <div className="rounded-lg border border-slate-300 bg-slate-100 px-4 py-2.5 text-xs text-slate-900">
+        <div className="rounded-xl border border-slate-300 bg-white/90 px-4 py-2.5 text-xs text-slate-900">
           {actionMsg}
         </div>
       )}
@@ -420,7 +521,7 @@ export function DashboardView({
                   <button
                     type="button"
                     onClick={() => onNavigate('catalog')}
-                    className="mt-3 rounded-lg bg-[#0F2942] px-4 py-2 text-xs font-medium text-white hover:bg-[#163A5C]"
+                    className="mt-3 rounded-xl bg-[#0F2942] px-4 py-2 text-xs font-semibold text-white hover:bg-[#163A5C]"
                   >
                     Jelajahi Katalog Koleksi
                   </button>
@@ -479,7 +580,7 @@ export function DashboardView({
                               `Buku "${loan.bookTitle}" berhasil dikembalikan.`
                             )
                           }
-                          className="rounded-lg bg-[#0F2942] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#163A5C] disabled:opacity-50 whitespace-nowrap"
+                          className="rounded-xl bg-[#0F2942] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#163A5C] disabled:opacity-50 whitespace-nowrap"
                         >
                           Kembalikan
                         </button>
@@ -493,40 +594,44 @@ export function DashboardView({
             <div className="flex h-full flex-col justify-between">
               <div>
                 <h3 className="font-display text-base font-semibold text-slate-900">
-                  Akses Portal Member & Admin
+                  Akses Portal Member &amp; Admin
                 </h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  Untuk meminjam buku secara online, menerima pengingat email jatuh tempo otomatis, atau mengelola koleksi dan laporan, silakan masuk atau daftarkan akun baru.
+                  Pilih jalur masuk sesuai peran untuk meminjam buku online, memantau jatuh tempo via email, atau mengelola koleksi.
                 </p>
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-slate-200 p-4">
+                <div className="mt-5 grid grid-cols-1 gap-6 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                  <div>
                     <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                      <UserCheck className="h-4 w-4 text-[#0F2942]" />
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+                        <UserCheck className="h-4 w-4" />
+                      </span>
                       <span>Portal Member</span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
-                      Pinjam buku online, perpanjang tenggat, dan terima notifikasi H-2 & H-1 langsung ke email Anda.
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                      Pinjam buku online, perpanjang tenggat, dan terima notifikasi H-2 &amp; H-1 langsung ke email Anda.
                     </p>
                     <button
                       type="button"
                       onClick={() => onOpenAuth('member_register')}
-                      className="mt-3 rounded-lg bg-[#0F2942] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#163A5C]"
+                      className="mt-3.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-300 transition-colors whitespace-nowrap"
                     >
                       Daftar / Masuk Member
                     </button>
                   </div>
-                  <div className="rounded-lg border border-slate-200 p-4">
+                  <div className="sm:border-l sm:border-slate-100 sm:pl-6">
                     <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                      <Mail className="h-4 w-4 text-[#0F2942]" />
-                      <span>Portal Admin Akpol Library</span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F2942] text-amber-300">
+                        <ShieldCheck className="h-4 w-4" />
+                      </span>
+                      <span>Portal Admin Dans Library</span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
-                      Kelola stok koleksi, pantau seluruh transaksi real-time, kirim pengingat email, dan unduh laporan otomatis.
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                      Kelola stok koleksi, pantau transaksi real-time, kirim pengingat email, dan unduh laporan otomatis.
                     </p>
                     <button
                       type="button"
                       onClick={() => onOpenAuth('admin')}
-                      className="mt-3 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50"
+                      className="mt-3.5 rounded-xl bg-[#0F2942] px-4 py-2 text-xs font-semibold text-white hover:bg-[#163A5C] transition-colors whitespace-nowrap"
                     >
                       Buka Portal Admin
                     </button>

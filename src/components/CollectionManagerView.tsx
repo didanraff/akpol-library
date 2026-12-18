@@ -44,7 +44,7 @@ export function CollectionManagerView({
   const [author, setAuthor] = useState('');
   const [isbn, setIsbn] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
-  const [publisher, setPublisher] = useState('Akpol Press');
+  const [publisher, setPublisher] = useState('Dans Press');
   const [year, setYear] = useState(2026);
   const [pages, setPages] = useState(280);
   const [shelfCode, setShelfCode] = useState('A-105');
@@ -72,7 +72,7 @@ export function CollectionManagerView({
           Manajemen Koleksi Khusus Admin
         </h2>
         <p className="mt-1 text-sm text-slate-500 max-w-md mx-auto">
-          Penambahan judul baru, pembaruan stok eksemplar, dan penghapusan koleksi hanya dapat dilakukan oleh akun Admin Akpol Library.
+          Penambahan judul baru, pembaruan stok eksemplar, dan penghapusan koleksi hanya dapat dilakukan oleh akun Admin Dans Library.
         </p>
         <button
           type="button"
@@ -91,7 +91,7 @@ export function CollectionManagerView({
     setAuthor('');
     setIsbn('');
     setCategory(CATEGORIES[0]);
-    setPublisher('Akpol Press');
+    setPublisher('Dans Press');
     setYear(2026);
     setPages(280);
     setShelfCode('A-105');

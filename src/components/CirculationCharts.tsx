@@ -108,7 +108,7 @@ export function CirculationCharts({ dailyTrend, categoryStats }: CirculationChar
                       width={16}
                       height={Math.max(2, borrowH)}
                       rx={3}
-                      fill={isHovered ? '#1D4ED8' : '#0F2942'}
+                      fill={isHovered ? '#1E3A5F' : '#0F2942'}
                     />
                     <rect
                       x={centerX + 2}

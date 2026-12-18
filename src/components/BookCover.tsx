@@ -19,7 +19,7 @@ export function BookCover({ src, title, author, className = '' }: BookCoverProps
         className={`relative flex flex-col justify-between bg-gradient-to-br from-slate-900 via-[#0F2942] to-slate-950 p-4 text-slate-100 select-none ${className}`}
       >
         <div className="flex items-center justify-between border-b border-white/15 pb-2">
-          <span className="font-mono text-[11px] tracking-wider text-amber-300">AKPOL LIBRARY</span>
+          <span className="font-mono text-[11px] tracking-wider text-amber-300">DANS LIBRARY</span>
           <BookOpen className="h-4 w-4 text-amber-300" aria-hidden="true" />
         </div>
         <div className="my-auto py-3">
