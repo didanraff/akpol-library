@@ -4,10 +4,10 @@ import {
   BookOpen,
   FileBarChart2,
   FolderKanban,
+  Home,
   LayoutDashboard,
   LogOut,
   Menu,
-  Newspaper,
   Radio,
   Repeat,
   X,
@@ -35,8 +35,8 @@ import type {
 } from './types.ts';
 
 type NavTab =
+  | 'home'
   | 'dashboard'
-  | 'magazines'
   | 'catalog'
   | 'circulation'
   | 'notifications'
@@ -44,8 +44,8 @@ type NavTab =
   | 'reports';
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean }[] = [
+  { id: 'home', label: 'Homepage', icon: Home },
   { id: 'dashboard', label: 'Dashboard Real-Time', icon: LayoutDashboard },
-  { id: 'magazines', label: 'Majalah Jeep & Otomotif', icon: Newspaper },
   { id: 'catalog', label: 'Katalog & Pinjam Online', icon: BookOpen },
   { id: 'circulation', label: 'Sirkulasi Peminjaman', icon: Repeat },
   { id: 'notifications', label: 'Notifikasi Email', icon: Bell },
@@ -54,7 +54,7 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: typeof LayoutDashboard; admi
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -336,7 +336,7 @@ export default function App() {
         <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5">
           <button
             type="button"
-            onClick={() => setActiveTab('dashboard')}
+            onClick={() => setActiveTab('home')}
             className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0F2942] text-amber-300 shrink-0">
@@ -556,6 +556,53 @@ export default function App() {
             </div>
           ) : (
             <>
+              {activeTab === 'home' && (
+                <div className="space-y-6">
+                  <JeepMagazineSection
+                    showHeader={true}
+                    onSearchInCatalog={(kw) => {
+                      setSearchQuery(kw);
+                      setActiveTab('catalog');
+                    }}
+                  />
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('catalog')}
+                      className="rounded-xl border border-slate-200/90 bg-white/95 p-4 text-left transition-colors hover:border-slate-300 hover:bg-slate-50"
+                    >
+                      <p className="text-xs font-semibold text-[#0F2942]">Katalog &amp; Pinjam Online</p>
+                      <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                        {overview.stats.totalTitles} judul tersedia · {overview.stats.availableCopies} eksemplar siap pinjam
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('dashboard')}
+                      className="rounded-xl border border-slate-200/90 bg-white/95 p-4 text-left transition-colors hover:border-slate-300 hover:bg-slate-50"
+                    >
+                      <p className="text-xs font-semibold text-[#0F2942]">Dashboard Real-Time</p>
+                      <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                        {overview.stats.activeLoans} pinjaman aktif · {overview.stats.totalMembers} anggota terdaftar
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('notifications')}
+                      className="rounded-xl border border-slate-200/90 bg-white/95 p-4 text-left transition-colors hover:border-slate-300 hover:bg-slate-50"
+                    >
+                      <p className="text-xs font-semibold text-[#0F2942]">Pengingat Jatuh Tempo Email</p>
+                      <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                        {overview.stats.emailsSentToday} email terkirim hari ini secara real-time
+                      </p>
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {activeTab === 'dashboard' && (
                 <DashboardView
                   user={user}
@@ -570,21 +617,7 @@ export default function App() {
                   }}
                   onSimulateDue={handleSimulateDue}
                   onNavigate={(tab) => setActiveTab(tab)}
-                  onSearchCatalog={(kw) => {
-                    setSearchQuery(kw);
-                    setActiveTab('catalog');
-                  }}
                   onOpenAuth={(mode) => openAuth(mode || 'member_login')}
-                />
-              )}
-
-              {activeTab === 'magazines' && (
-                <JeepMagazineSection
-                  showHeader={true}
-                  onSearchInCatalog={(kw) => {
-                    setSearchQuery(kw);
-                    setActiveTab('catalog');
-                  }}
                 />
               )}
 

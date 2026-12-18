@@ -27,7 +27,6 @@ import type {
   UserProfile,
 } from '../types.ts';
 import { CirculationCharts } from './CirculationCharts.tsx';
-import { JeepMagazineSection } from './JeepMagazineSection.tsx';
 import { LibraryArtwork } from './LibraryArtwork.tsx';
 
 interface DashboardViewProps {
@@ -40,8 +39,7 @@ interface DashboardViewProps {
   onReturnLoan: (loanId: string) => Promise<void>;
   onDispatchReminder: (loanId?: string) => Promise<void>;
   onSimulateDue: (loanId: string, mode: 'approaching' | 'overdue') => Promise<void>;
-  onNavigate: (tab: 'magazines' | 'catalog' | 'circulation' | 'notifications' | 'reports') => void;
-  onSearchCatalog: (keyword: string) => void;
+  onNavigate: (tab: 'home' | 'catalog' | 'circulation' | 'notifications' | 'reports') => void;
   onOpenAuth: (mode?: 'member_login' | 'member_register' | 'admin') => void;
 }
 
@@ -68,7 +66,6 @@ export function DashboardView({
   onDispatchReminder,
   onSimulateDue,
   onNavigate,
-  onSearchCatalog,
   onOpenAuth,
 }: DashboardViewProps) {
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -125,7 +122,7 @@ export function DashboardView({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <button
               type="button"
-              onClick={() => onNavigate('magazines')}
+              onClick={() => onNavigate('home')}
               className="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-red-300 hover:bg-red-50/60"
             >
               <div className="flex items-center justify-between">
@@ -273,9 +270,6 @@ export function DashboardView({
           {actionMsg}
         </div>
       )}
-
-      {/* Majalah Jeep & Otomotif 2-Column Editorial Board */}
-      <JeepMagazineSection showHeader={true} onSearchInCatalog={onSearchCatalog} />
 
       {/* 4-Column KPI Strip */}
       {isAdmin || !user ? (
